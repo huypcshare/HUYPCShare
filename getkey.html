@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝙃𝙐𝙔𝙋𝘾𝙎𝙝𝙖𝙧𝙚</title>
+
+
+<link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
+<link rel="shortcut icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<style>
+  
+:root{
+  --primary:#a855f7;
+  --bg:#050510;
+  --card:#111122;
+  --text:#fff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:system-ui;
+  background:radial-gradient(circle at top,#130322,#050510);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow:hidden;
+  color:var(--text);
+}
+
+/* STAR BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation:moveStars 1s linear infinite;
+  opacity:100%;
+}
+
+@keyframes moveStars{
+  from{
+    transform:translate(0,0);
+  }
+  to{
+    transform:translate(-500px,-500px);
+  }
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  padding:15px;
+  position:relative;
+  z-index:2;
+}
+
+.card{
+  background:rgba(17,17,34,.8);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  padding:25px;
+  box-shadow:
+    0 0 20px #a855f7,
+    0 0 60px rgba(168,85,247,.4);
+  text-align:center;
+  animation:fade .7s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* LOGO */
+.logo{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  margin:auto;
+  border:3px solid var(--primary);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  font-weight:bold;
+  box-shadow:
+    0 0 20px var(--primary),
+    0 0 40px rgba(168,85,247,.5);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{
+    box-shadow:0 0 15px var(--primary);
+  }
+  50%{
+    box-shadow:
+      0 0 35px var(--primary),
+      0 0 60px rgba(168,85,247,.7);
+  }
+  100%{
+    box-shadow:0 0 15px var(--primary);
+  }
+}
+
+.title{
+  margin-top:20px;
+  font-size:34px;
+  font-weight:bold;
+  color:var(--primary);
+  letter-spacing:2px;
+}
+
+.desc{
+  margin-top:10px;
+  opacity:.8;
+  font-size:15px;
+}
+
+.key-box{
+  margin-top:25px;
+  background:#16162d;
+  border-radius:18px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,.05);
+  box-shadow:0 0 20px rgba(168,85,247,.2);
+}
+
+.label{
+  text-align:left;
+  margin-bottom:10px;
+  font-size:14px;
+  opacity:.8;
+}
+
+.key{
+  background:#0d0d1f;
+  padding:18px;
+  border-radius:14px;
+  font-size:24px;
+  font-weight:bold;
+  letter-spacing:1px;
+  overflow:hidden;
+  word-break:break-all;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+/* RGB BUTTON */
+.copy-btn{
+  margin-top:18px;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  position:relative;
+  background:#111;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.copy-btn::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    green,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+  background-size:400%;
+  z-index:-1;
+  filter:blur(8px);
+  animation:rgb 4s linear infinite;
+}
+
+@keyframes rgb{
+  0%{
+    background-position:0%;
+  }
+  100%{
+    background-position:400%;
+  }
+}
+
+.copy-btn:hover{
+  transform:scale(1.03);
+}
+
+.note{
+  margin-top:15px;
+  font-size:13px;
+  opacity:.7;
+}
+
+@media(max-width:480px){
+
+  .title{
+    font-size:28px;
+  }
+
+  .key{
+    font-size:20px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+}
+/* =========================
+   CYBER LOGO
+========================= */
+
+.cyber-logo{
+
+  position:fixed;
+
+  top: 1px;
+  left:1px;
+
+  z-index:99999;
+
+  animation:
+    logoFloat 3s ease-in-out infinite;
+
+}
+
+/* IMAGE */
+.cyber-logo img{
+
+  width:330px;
+
+  user-select:none;
+
+  pointer-events:none;
+
+  filter:
+    drop-shadow(0 0 8px #d946ef)
+    drop-shadow(0 0 18px #a855f7)
+    drop-shadow(0 0 40px #fa3973);
+
+  animation:
+    glowPulse 2s infinite,
+    electricShake .10s infinite alternate;
+
+}
+
+/* FLOAT */
+@keyframes logoFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-3px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+/* GLOW */
+@keyframes glowPulse{
+
+  0%{
+
+    filter:
+      drop-shadow(0 0 6px #d946ef)
+      drop-shadow(0 0 14px #a855f7);
+
+  }
+
+  24%{
+
+    filter:
+      drop-shadow(0 0 10px #d946ef)
+      drop-shadow(0 0 24px #a855f7)
+      drop-shadow(0 0 50px #ff4e83);
+  }
+
+  100%{
+
+    filter:
+      drop-shadow(0 0 6px #d946ef)
+      drop-shadow(0 0 14px #a855f7);
+
+  }
+
+}
+
+/* ELECTRIC */
+@keyframes electricShake{
+
+  from{
+    transform:translateX(-1px);
+  }
+
+  to{
+    transform:translateX(1 px);
+  }
+
+}
+
+/* MOBILE */
+@media(max-width:480px){
+
+  .cyber-logo img{
+
+    width:135px;
+
+  }
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+<div class="cyber-logo">
+  <img src="logo.png" alt="HUYPC">
+</div>
+
+<div class="container">
+
+  <div class="card">
+
+    <div class="logo">
+      𝙃𝙐𝙔𝙋𝘾
+    </div>
+
+    <div class="title">
+     
+    </div>
+
+    <div class="desc">
+      Lưu ý: Lấy key vào 00:00 -> 12:00 để tránh lỗi Key không hoạt động. Đừng chia sẻ key này với người khác.MỖI KEY CHỈ SỬ DỤNG CHO 1 THIẾT BỊ, NẾU BỊ LỘ KEY CÓ THỂ MẤT BÊN HUY KHÔNG BẢO HÀNH.
+    </div>
+
+    <div class="key-box">
+
+      <div class="label">
+
+        <p style="color: rgb(147, 239, 255);">🔑 Your Key :</p>
+      </div>
+
+       <div class="key" id="key">
+        Loading Key...
+     </div>
+
+      <button class="copy-btn" onclick="CopyKey()">
+        <p style="color: rgb(81, 255, 0);">Copy Key</p>
+      </button>
+
+      <div class="note">
+        Key có thể thay đổi mỗi ngày để tăng bảo mật.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// DISCORD WEBHOOK
+const WEBHOOK = "https://discord.com/api/webhooks/1503880277896990731/6Q1yaPG6-iPYaVrNghLPOSpw3KDsTIl5YdVI0fY9R7M53M3qklORMmzKRQmU92p3aLvX";
+
+// COPY KEY
+/* =========================
+   AUTO LOAD KEY
+========================= */
+
+let CURRENT_KEY = "";
+
+/* LOAD KEY */
+async function loadKey(){
+
+  try{
+
+    const response =
+      await fetch("key.txt");
+
+    const text =
+      await response.text();
+
+    CURRENT_KEY = text.trim();
+
+    document
+      .getElementById("key")
+      .innerHTML =
+      `<span style="color:var(--primary)">
+        ${CURRENT_KEY}
+      </span>`;
+
+  }catch(err){
+
+    document
+      .getElementById("key")
+      .innerHTML =
+      "Không load được key";
+
+  }
+
+}
+
+/* COPY KEY */
+function CopyKey(){
+
+  navigator.clipboard
+    .writeText(CURRENT_KEY);
+
+  alert(
+    "Lấy key thành công!"
+  );
+
+  /* WEBHOOK */
+  fetch(WEBHOOK,{
+
+    method:"POST",
+
+    headers:{
+      "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+
+      content:
+`📥 Có người lấy key
+
+🔑 Key: ${CURRENT_KEY}
+
+🕒 Time:
+${new Date().toLocaleString()}`
+
+    })
+
+  });
+
+}
+
+/* AUTO LOAD */
+loadKey();
+
+// CHẶN CHUỘT PHẢI
+document.addEventListener("contextmenu",e=>{
+  e.preventDefault();
+});
+
+// CHẶN F12
+document.addEventListener("keydown",e=>{
+
+  if(
+    e.key === "F12" ||
+    (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) ||
+    (e.ctrlKey && e.key === "U")
+  ){
+    e.preventDefault();
+  }
+
+});
+
+// ANTI DEVTOOLS
+setInterval(()=>{
+
+  if(
+    window.outerWidth - window.innerWidth > 160 ||
+    window.outerHeight - window.innerHeight > 160
+  ){
+
+    document.body.innerHTML = `
+      <div style="
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        font-size:30px;
+        background:black;
+      ">
+        DEVTOOLS BLOCKED
+      </div>
+    `;
+
+  }
+
+},1000);
+
+</script>
+
+
+</body>
+</html>
